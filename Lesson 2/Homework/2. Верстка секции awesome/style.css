@@ -4,22 +4,22 @@
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: "Raleway", sans-serif;
 }
 
-.awesome{
+.awesome {
     margin: 110px 0px 118px;
     text-align: center;
 }
 
-.container{
+.container {
     max-width: 1170px;
     width: 100%;
     margin: 0 auto;
 }
 
-.title{
+.title {
     font-size: 36px;
     line-height: 42px;
     text-transform: uppercase;
@@ -28,28 +28,28 @@ body{
     font-weight: 400;
 }
 
-.underline{
+.underline {
     width: 170px;
     border-top: 1px solid rgba(236, 121, 121, 1);
     margin: 0 auto 40px;
 }
 
-.subtitle{
+.subtitle {
     font-size: 18px;
     line-height: 21px;
     margin-bottom: 92px;
 }
 
-.awesome__items{
+.awesome__items {
     margin: 0 auto;
 }
 
-.awesome__item{
+.awesome__item {
     display: inline-block;
     max-width: 371px;  
 }
 
-.awesome__wrapper-icon{
+.awesome__wrapper-icon {
     display: flex;
     border: 1px solid rgba(236, 121, 121, 1);
     border-radius: 50%;
@@ -60,7 +60,7 @@ body{
     margin: 0 auto 24px;
 }
 
-.awesome__title{
+.awesome__title {
     font-size: 24px;
     font-weight: 700;
     line-height: 33px;
@@ -68,7 +68,7 @@ body{
     font-family: "Open Sans", sans-serif;
 }
 
-.awesome__text{
+.awesome__text {
     font-size: 18px;
     line-height: 21px;
 }
