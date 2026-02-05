@@ -1,0 +1,143 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Raleway", sans-serif;
+}
+
+.container {
+    max-width: 1170px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 36px;
+    line-height: 42px;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 1);
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.underline{
+    width: 170px;
+    border-top: 1px solid rgba(236, 121, 121, 1);
+    margin: 0 auto;
+}
+
+.subtitle{
+    font-size: 18px;
+    line-height: 21px;
+    margin-bottom: 92px;
+}
+
+.awesome{
+    margin: 110px 0px 118px;
+    text-align: center;
+    margin-bottom: 110px;
+}
+
+.awesome .underline{
+    margin-bottom: 40px;
+}
+
+.awesome__items{
+    margin: 0 auto;
+}
+
+.awesome__item{
+    display: inline-block;
+    max-width: 371px;  
+}
+
+.awesome__wrapper-icon{
+    display: flex;
+    border: 1px solid rgba(236, 121, 121, 1);
+    border-radius: 50%;
+    width: 92px;
+    height: 92px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+}
+
+.awesome__title{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 33px;
+    margin-bottom: 30px;
+    font-family: "Open Sans", sans-serif;
+}
+
+.awesome__text{
+    font-size: 18px;
+    line-height: 21px;
+}
+
+.pricing{
+    background-color: #F5F5F5;
+    text-align: center;
+     padding: 82px 0px 83px;
+}
+
+.pricing .underline{
+    margin-bottom: 79px;
+}
+
+.pricing__items{
+    display: flex;
+    gap: 30px;
+   
+}
+
+.pricing__item{
+    max-width: 370px;
+    width: 100%;
+    display: inline-block;
+}
+
+.pricing__title{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 33px;
+    margin-bottom: 2px;
+    padding: 9.5px 0;
+    font-family: "Open Sans", sans-serif;
+    background-color: #333333;
+    color: #FFFFFF;
+
+}
+
+.pricing__price{
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 42px;
+    margin-bottom: 2px;
+    padding: 27px 0;
+    background-color: #333333;
+    color: #FFFFFF;
+
+}
+
+.pricing__caption{
+    font-size: 18px;
+    line-height: 21px;
+    padding: 14.5px 0;
+    background-color: #333333;
+    color: #86878B;
+
+}
+
+.pricing__text{
+    font-size: 18px;
+    line-height: 21px;
+    padding: 14.5px 0;
+    background-color: #FFFFFF;
+    color: #86878B;
+    margin-top: 2px;
+    text-transform: capitalize;
+}
