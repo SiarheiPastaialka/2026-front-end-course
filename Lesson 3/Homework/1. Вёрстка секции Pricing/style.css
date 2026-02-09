@@ -1,4 +1,4 @@
-*{
+* {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
@@ -23,38 +23,41 @@ body {
     font-weight: 400;
 }
 
-.underline{
+.underline {
     width: 170px;
     border-top: 1px solid rgba(236, 121, 121, 1);
     margin: 0 auto;
 }
 
-.subtitle{
+.subtitle {
     font-size: 18px;
     line-height: 21px;
-    margin-bottom: 92px;
 }
 
-.awesome{
+.awesome {
     margin: 110px 0px 118px;
     text-align: center;
     margin-bottom: 110px;
 }
 
-.awesome .underline{
+.awesome .underline {
     margin-bottom: 40px;
 }
 
-.awesome__items{
+.awesome .subtitle {
+    margin-bottom: 92px;
+}
+
+.awesome__items {
     margin: 0 auto;
 }
 
-.awesome__item{
+.awesome__item {
     display: inline-block;
     max-width: 371px;  
 }
 
-.awesome__wrapper-icon{
+.awesome__wrapper-icon {
     display: flex;
     border: 1px solid rgba(236, 121, 121, 1);
     border-radius: 50%;
@@ -65,7 +68,7 @@ body {
     margin: 0 auto 24px;
 }
 
-.awesome__title{
+.awesome__title {
     font-size: 24px;
     font-weight: 700;
     line-height: 33px;
@@ -73,71 +76,83 @@ body {
     font-family: "Open Sans", sans-serif;
 }
 
-.awesome__text{
+.awesome__text {
     font-size: 18px;
     line-height: 21px;
 }
 
-.pricing{
+.pricing {
     background-color: #F5F5F5;
     text-align: center;
      padding: 82px 0px 83px;
 }
 
-.pricing .underline{
+.pricing .underline {
     margin-bottom: 79px;
 }
 
-.pricing__items{
-    display: flex;
-    gap: 30px;
-   
+.pricing .subtitle {
+    margin-bottom: 79px;
 }
 
-.pricing__item{
+.pricing__items {
+    font-size: 0;
+}
+
+.pricing__item {
     max-width: 370px;
     width: 100%;
     display: inline-block;
 }
 
-.pricing__title{
+.pricing__item:hover {
+    transform: translateY(-20px);
+}
+
+.pricing__item:nth-child(2) {
+    margin-left: 30px;
+}
+
+.pricing__item:nth-child(3) {
+    margin-left: 30px;
+}
+
+.pricing__title {
     font-size: 24px;
     font-weight: 700;
     line-height: 33px;
     margin-bottom: 2px;
-    padding: 9.5px 0;
+    padding: 12.5px 10px;
     font-family: "Open Sans", sans-serif;
     background-color: #333333;
     color: #FFFFFF;
-
 }
 
-.pricing__price{
+.pricing__amount {
     font-size: 36px;
     font-weight: 700;
     line-height: 42px;
     margin-bottom: 2px;
-    padding: 27px 0;
+    padding: 28px 10px;
     background-color: #333333;
     color: #FFFFFF;
-
 }
 
-.pricing__caption{
+.pricing__caption {
     font-size: 18px;
     line-height: 21px;
-    padding: 14.5px 0;
+    padding: 13.5px 10px;
     background-color: #333333;
     color: #86878B;
-
+    margin-bottom: 2px;
 }
 
-.pricing__text{
+.pricing__text {
     font-size: 18px;
     line-height: 21px;
-    padding: 14.5px 0;
+    padding: 13.5px 0;
     background-color: #FFFFFF;
     color: #86878B;
-    margin-top: 2px;
+    margin-bottom: 2px;
     text-transform: capitalize;
 }
