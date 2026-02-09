@@ -27,6 +27,7 @@ body {
     width: 170px;
     border-top: 1px solid rgba(236, 121, 121, 1);
     margin: 0 auto;
+    margin-bottom: 40px;
 }
 
 .subtitle {
@@ -40,11 +41,7 @@ body {
     margin-bottom: 110px;
 }
 
-.awesome .underline {
-    margin-bottom: 40px;
-}
-
-.awesome .subtitle {
+.awesome__subtitle {
     margin-bottom: 92px;
 }
 
@@ -87,11 +84,7 @@ body {
      padding: 82px 0px 83px;
 }
 
-.pricing .underline {
-    margin-bottom: 79px;
-}
-
-.pricing .subtitle {
+.pricing__subtitle {
     margin-bottom: 79px;
 }
 
@@ -124,6 +117,9 @@ body {
     margin-bottom: 2px;
     padding: 12.5px 10px;
     font-family: "Open Sans", sans-serif;
+}
+
+.pricing__head-styles {
     background-color: #333333;
     color: #FFFFFF;
 }
@@ -138,7 +134,7 @@ body {
     color: #FFFFFF;
 }
 
-.pricing__caption {
+.pricing__info {
     font-size: 18px;
     line-height: 21px;
     padding: 13.5px 10px;
@@ -147,11 +143,14 @@ body {
     margin-bottom: 2px;
 }
 
-.pricing__text {
+.pricing__list-styles {
+    background-color: #FFFFFF;
+}
+
+.pricing__description {
     font-size: 18px;
     line-height: 21px;
     padding: 13.5px 0;
-    background-color: #FFFFFF;
     color: #86878B;
     margin-bottom: 2px;
     text-transform: capitalize;
