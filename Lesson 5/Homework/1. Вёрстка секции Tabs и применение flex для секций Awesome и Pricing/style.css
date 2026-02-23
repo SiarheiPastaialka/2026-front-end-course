@@ -81,11 +81,14 @@ body {
 
 .features__tab_active::after {
     content: '';
-    border: 1px solid #FFFFFF;
-    top: 100%;
-    left: 0;
-    width: 201px;
+    display: block;
+    height: 5px;
+    width: 100%;
     position: absolute;
+    background-color: #FFFFFF;
+    left: 0;
+    bottom: -3px;
+
 }
 
 .features__tab__wrapper-content {
@@ -127,9 +130,9 @@ body {
 }
 
 .features__tab__content__image {
-    max-width: 470px;
     height: 100%;
     width: 100%;
+    object-fit: cover;
 }
 
 .awesome {
