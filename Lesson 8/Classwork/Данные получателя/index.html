@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Данные получателя</title>
+</head>
+<body>
+    <form class="form">
+        <fieldset class="form__fieldset">
+            <legend class="form__legend">Данные получателя</legend>
+            <div class="form__group">
+                <div class="form__group-flex">
+                <input class="form__field" type="text" placeholder="Фамилия">
+                <input class="form__field" type="text" placeholder="Имя">
+                <input class="form__field" type="text" placeholder="Отчество">
+            </div>
+                <input class="form__field" type="tel" placeholder="Номер телефона" id="phone">
+                <label class="form__label" for="phone">По этому номеру телефона мы с вяжемся с вами для подтверждения заказа</label>
+            </div>
+            <div class="form__group">
+                <input class="form__field form__field--email" type="email" placeholder="E-mail" id="email">
+                <label class="form__label" for="email">На эту почту вам придет письмо с составом заказа, а так же трэк-номер для его отслеживания</label>
+            </div>
+            <div class="form__group--checkbox">
+                <input class="form__checkbox" type="checkbox" id="subscribe">
+                <label for="subscribe" class="form__label-change">
+                    <div class="form__custom-checkbox">
+                        <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0.666626 4.66602L4.66663 8.66602L11.3333 0.666016" stroke="url(#paint0_linear_2269_398)" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                            <linearGradient id="paint0_linear_2269_398" x1="-1.63968" y1="-4.33399" x2="13.5538" y2="0.150832" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#976464"/>
+                            <stop offset="1" stop-color="#CFA5A5"/>
+                            </linearGradient>
+                            </defs>
+                        </svg> 
+                    </div>Подписаться на рассылку новинок и акций
+                </label>            
+            </div>
+        </fieldset>
+        <fieldset class="form__fieldset">
+            <legend class="form__legend">Способ оплаты</legend>
+            <div class="form__group--radio">
+                <input class="form__radio" type="radio" id="offline" name="payment">
+                <label for="offline" class="form__radio-change">                    
+                    <div class="form__custom-radio">
+                        <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9.5" cy="9.5" r="9.5" fill="url(#paint0_linear_2269_391)"/>
+                            <defs>
+                            <linearGradient id="paint0_linear_2269_391" x1="-4.10811" y1="-11.875" x2="23.9388" y2="-5.66584" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#976464"/>
+                            <stop offset="1" stop-color="#CFA5A5"/>
+                            </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>Оплата при получении наличными или картой
+                </label>            
+            </div>
+            <div class="form__group--radio">
+                <input class="form__radio" type="radio" id="online" name="payment">
+                <label for="online" class="form__radio-change">                    
+                    <div class="form__custom-radio">
+                        <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="9.5" cy="9.5" r="9.5" fill="url(#paint0_linear_2269_391)"/>
+                            <defs>
+                            <linearGradient id="paint0_linear_2269_391" x1="-4.10811" y1="-11.875" x2="23.9388" y2="-5.66584" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#976464"/>
+                            <stop offset="1" stop-color="#CFA5A5"/>
+                            </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>Оплата банковской картой онлайн
+                </label>            
+            </div>
+        </fieldset>
+    </form>
+</body>
+</html>
