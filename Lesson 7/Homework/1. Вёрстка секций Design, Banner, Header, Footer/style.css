@@ -48,7 +48,6 @@
 .header {
     background-color: #000000;
     padding: 22px 0;
-    position: sticky;
 }
 
 .header__container {
@@ -60,6 +59,10 @@
     align-items: center;
 }
 
+.header__wrapper-logo, .main__wrapper-logo {
+    display: flex;
+}
+
 .header__menu {
     margin-right: 40px;
 }
@@ -68,11 +71,13 @@
     display: flex;
     list-style: none;
     justify-content: space-between;
-    column-gap: 59.25px;
+    column-gap: 5px;
+
 }
 
 .header__menu__item {
     padding: 10px;
+    min-width: 110px;
 }
 
 .header__menu__item__link {
