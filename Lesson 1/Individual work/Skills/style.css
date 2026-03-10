@@ -1,0 +1,60 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Arodora Pro";
+    src: url(ArodoraPro-Light.otf) format("opentype");
+    font-weight: 300;
+    font-style: normal;
+}
+
+.about {
+    padding: 113px 0 129px;
+    font-family: "Arodora Pro";
+    background: linear-gradient(130.68deg, #414141 0%, #2D2D2D 100.52%);
+}
+.container {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.wrapper-items {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 30px;
+    row-gap: 30px;
+    justify-content: center;
+}
+    
+.item {
+    max-width: 270px;
+    width: 100%;
+    height: 270px;
+    background-color: #2A2A2A;
+    border-radius: 29px;
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.47);
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.item__wrapper-icon {
+    display: flex;
+    height: 75px;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    padding-top: 10px;
+}
+
+.item__title {
+    color: rgba(228, 228, 228, 1);
+    font-size: 24px;
+    margin: 0 0 50px;
+    line-height: 29px;
+}
