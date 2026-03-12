@@ -56,7 +56,10 @@
 
 .header {
     background-color: #000000;
-    padding: 22px 0;
+    padding: 15px 0;
+    position: sticky;
+    z-index: 2;
+    top: 0;
 }
 
 .header__container {
@@ -88,14 +91,32 @@
     padding: 10px;
     min-width: 110px;
     text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
-.header__menu__item:hover {
+.header__menu__item:hover::before {
+    content: '';
     background-color: #EC7979;
+    top: -15px;
+    left: 0px;
+    display: block;
+    width: 100%;
+    height: 75px;
+    z-index: 0;
+    position: absolute;
 }
 
-.header__menu__item:active {
+.header__menu__item:active::before {
+    content: '';
     background-color: #AB4949;
+    top: -15px;
+    left: 0px;
+    display: block;
+    width: 100%;
+    height: 75px;
+    z-index: 0;
+    position: absolute;
 }
 
 .header__menu__item__link {
@@ -106,6 +127,8 @@
     font-size: 14px;
     line-height: 25px;
     text-decoration: none;
+    z-index: 1;
+    position: relative;
 }
 
 .main {
@@ -116,6 +139,7 @@
     background-position: center;
     background-size: cover;
     background-attachment: scroll;
+    z-index: 1;
 }
 
 .main::after {
