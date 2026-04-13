@@ -1,0 +1,232 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1170px;
+  text-align: center;
+}
+
+.title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 42px;
+  color: #2D3033;
+  text-transform: uppercase;
+  position: relative;
+}
+.title::before {
+  content: "";
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 44px;
+  color: #2D3033;
+  position: absolute;
+  display: block;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-transform: none;
+}
+.title::after {
+  content: "";
+  width: 170px;
+  border: 2px solid #F38281;
+  position: absolute;
+  display: block;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.text {
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 21px;
+  color: #000;
+}
+
+.header {
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  background-color: transparent;
+  position: fixed;
+}
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 42px 0;
+}
+.header__wrapper-logo {
+  display: flex;
+}
+.header__menu__items {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  gap: 35px;
+}
+.header__menu__link {
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 16px;
+  color: #fff;
+  position: relative;
+}
+.header__menu__link:hover {
+  color: #F4BF87;
+}
+.header__menu__link:hover::after {
+  content: "";
+  width: 85px;
+  border: 1px solid #F4BF87;
+  position: absolute;
+  display: block;
+}
+
+.main {
+  background-image: url("../images/main_background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  padding: 201px 0 201px;
+  margin-bottom: 122px;
+}
+.main::after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+.main__banner {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 144px;
+  line-height: 176px;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  margin-bottom: 116px;
+  position: relative;
+}
+.main__banner::before {
+  content: "Creative Template";
+  font-size: 60px;
+  top: -60px;
+  line-height: 93px;
+  text-transform: capitalize;
+  color: #fff;
+}
+.main__banner::after {
+  content: "";
+  border-color: #fff;
+}
+.main .container {
+  position: relative;
+  z-index: 2;
+}
+.main__button {
+  max-width: 370px;
+  width: 100%;
+  text-transform: uppercase;
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 28px;
+  color: #fff;
+  background-color: transparent;
+  border: 4px solid #fff;
+  padding: 22px 10px;
+}
+
+.about .title {
+  margin-bottom: 80px;
+}
+.about .title::before {
+  content: "What we do";
+}
+.about .text {
+  margin-bottom: 80px;
+}
+.about__wrapper-items {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  margin-bottom: 72px;
+}
+.about__item {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.about__item__link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+.about__item__link img {
+  display: block;
+}
+.about__item__link:hover .about__item__overlay {
+  background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+  opacity: 0.9;
+}
+.about__item__link:active .about__item__overlay {
+  background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+  opacity: 0.9;
+}
+.about__item__image {
+  display: block;
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.about__item__overlay {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  row-gap: 30px;
+}
+.about__item__title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  color: #fff;
+  text-transform: uppercase;
+}/*# sourceMappingURL=styles.css.map */
