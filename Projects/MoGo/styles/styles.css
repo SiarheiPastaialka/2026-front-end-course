@@ -50,6 +50,15 @@ button {
   transform: translateX(-50%);
 }
 
+.subtitle {
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 28px;
+  color: #2D3033;
+  text-transform: uppercase;
+}
+
 .text {
   font-family: "Raleway", sans-serif;
   font-weight: 400;
@@ -229,4 +238,115 @@ button {
   line-height: 28px;
   color: #fff;
   text-transform: uppercase;
+}
+
+.stats {
+  background-color: #95E1D3;
+  padding-top: 34px;
+  margin-bottom: 120px;
+}
+.stats .container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  -moz-column-rule: solid 1px;
+       column-rule: solid 1px;
+  -moz-column-rule-color: #FFFFFF;
+       column-rule-color: #FFFFFF;
+}
+.stats__item {
+  border-right: 1px solid #FFFFFF;
+  padding-top: 50px;
+}
+.stats__item:nth-of-type(1) {
+  border-left: 1px solid #FFFFFF;
+}
+.stats__title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 75px;
+  color: #fff;
+  margin-bottom: 30px;
+}
+.stats__text {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.services {
+  margin-bottom: 150px;
+}
+.services .title {
+  margin-bottom: 80px;
+}
+.services .title::before {
+  content: "We work with";
+}
+.services__wrapper-items {
+  display: grid;
+  grid-template-columns: repeat(3, 3fr);
+  row-gap: 140px;
+}
+.services__item {
+  display: flex;
+  gap: 30px;
+}
+.services__item__wrapper-image {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.services__item__content {
+  max-width: 270px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+.services__item__content .subtitle {
+  padding-top: 15px;
+}
+
+.design {
+  background-image: url("../images/design_background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  padding: 201px 0 57px;
+  margin-bottom: 122px;
+  z-index: -2;
+}
+.design::after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background-color: rgba(255, 255, 255, 0.8);
+  left: 0;
+  top: 0;
+  z-index: -1;
+}
+.design .title {
+  margin-bottom: 80px;
+}
+.design .title::before {
+  content: "For all  devices";
+}
+.design__wrapper__image-tablet {
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.design__image-mobile {
+  position: absolute;
+  z-index: 3;
 }/*# sourceMappingURL=styles.css.map */
