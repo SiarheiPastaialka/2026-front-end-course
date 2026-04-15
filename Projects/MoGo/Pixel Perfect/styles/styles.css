@@ -1,0 +1,493 @@
+@charset "UTF-8";
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: 1170px;
+  text-align: center;
+}
+
+.title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  line-height: 42px;
+  color: #2D3033;
+  text-transform: uppercase;
+  position: relative;
+}
+.title::before {
+  content: "";
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 44px;
+  color: #2D3033;
+  position: absolute;
+  display: block;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-transform: none;
+}
+.title::after {
+  content: "";
+  width: 170px;
+  border: 2px solid #F38281;
+  position: absolute;
+  display: block;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.subtitle {
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 28px;
+  color: #2D3033;
+  text-transform: uppercase;
+}
+
+.text {
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 21px;
+  color: #000;
+}
+
+.header {
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  background-color: transparent;
+  position: fixed;
+}
+.header__container {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  padding: 42px 0;
+}
+.header__wrapper-logo {
+  display: flex;
+}
+.header__menu__items {
+  list-style: none;
+  /* Только c grid у меня максимально возможное попадание, хотя пришлось подгонять. */
+  display: grid;
+  grid-template-columns: repeat(5, 1fr) 24px 24px;
+  -moz-column-gap: 35px;
+       column-gap: 35px;
+  /* 1-ый вариант верстки меню с использьзованием технологии flex. С этим варианто вёрстка не соответствует Pixel Perfect и не понятно можно ли, используя эту технологию добиться соответствия.
+
+  justify-content: space-between;
+  gap: 35px;
+
+  */
+}
+.header__menu__item .header__menu__link {
+  padding: 7px;
+  /* 1-ый вариант верстки меню (см. подробности выше).
+  padding: 0 10px;
+  */
+}
+.header__menu__item .header__menu__link:hover {
+  color: #F4BF87;
+  /* Это был один из вариантов сделать нижнее подчёркивание для item, а не самой ссылки.
+  &::after {
+      content: '';
+      display: block;
+      width: 100%;
+      border: 1px solid $golden;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+
+  }
+  */
+}
+.header__menu__link {
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 16px;
+  color: #fff;
+  position: relative;
+  /* 1-ый вариант верстки меню (см. подробности выше).
+
+  padding: 10px;
+  */
+}
+.header__menu__link:hover {
+  color: #E4BE8D;
+  transition: color 0.2s linear;
+}
+.header__menu__link:hover::after {
+  content: "";
+  width: 100%;
+  border: 1px solid #E4BE8D;
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  transition: color 0.2s linear;
+}
+.header__menu__icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  width: 24px;
+}
+.header__menu__icon:hover img {
+  color: #E4BE8D;
+  transition: color 0.2s linear;
+}
+
+.main {
+  background-image: url("../images/main_background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  padding: 265px 0 0;
+  margin-bottom: 122px;
+}
+.main::after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+.main__banner {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 144px;
+  line-height: 176px;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 125px;
+  position: relative;
+}
+.main__banner::before {
+  content: "Creative Template";
+  font-size: 60px;
+  top: -95px;
+  line-height: 93px;
+  text-transform: capitalize;
+  color: #fff;
+}
+.main__banner::after {
+  content: "";
+  border-color: #fff;
+  bottom: -55px;
+}
+.main .container {
+  position: relative;
+  z-index: 2;
+}
+.main__button {
+  max-width: 370px;
+  width: 100%;
+  text-transform: uppercase;
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 28px;
+  color: #fff;
+  background-color: transparent;
+  border: 4px solid #fff;
+  padding: 22px 10px;
+  margin-bottom: 115px;
+}
+.main__button:hover, .main__button:active {
+  color: #E4BE8D;
+  background-color: #fff;
+  transition: color 0.2s linear;
+}
+.main__button:active {
+  border-color: #E4BE8D;
+}
+
+.about .title {
+  margin-bottom: 80px;
+}
+.about .title::before {
+  content: "What we do";
+}
+.about .text {
+  margin-bottom: 80px;
+}
+.about__wrapper-items {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  margin-bottom: 72px;
+}
+.about__item {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.about__item__link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+.about__item__link img {
+  display: block;
+}
+.about__item__link:hover .about__item__overlay {
+  background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+  opacity: 0.9;
+}
+.about__item__link:active .about__item__overlay {
+  background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+  opacity: 0.9;
+}
+.about__item__image {
+  display: block;
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.about__item__overlay {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  row-gap: 30px;
+}
+.about__item__title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.stats {
+  background-color: #95E1D3;
+  padding-top: 34px;
+  margin-bottom: 120px;
+}
+.stats .container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  -moz-column-rule: solid 1px;
+       column-rule: solid 1px;
+  -moz-column-rule-color: #FFFFFF;
+       column-rule-color: #FFFFFF;
+}
+.stats__item {
+  border-right: 1px solid #FFFFFF;
+  padding-top: 50px;
+}
+.stats__item:nth-of-type(1) {
+  border-left: 1px solid #FFFFFF;
+}
+.stats__title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 75px;
+  color: #fff;
+  margin-bottom: 30px;
+}
+.stats__text {
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+.services {
+  margin-bottom: 150px;
+}
+.services .title {
+  margin-bottom: 80px;
+}
+.services .title::before {
+  content: "We work with";
+}
+.services__wrapper-items {
+  display: grid;
+  grid-template-columns: repeat(3, 3fr);
+  row-gap: 140px;
+}
+.services__item {
+  display: flex;
+  gap: 30px;
+}
+.services__item__wrapper-image {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.services__item__content {
+  max-width: 270px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+.services__item__content .subtitle {
+  padding-top: 15px;
+}
+
+.design {
+  background-image: url("../images/design_background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+  padding: 201px 0 57px;
+  margin-bottom: 122px;
+  z-index: -2;
+}
+.design::after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  content: "";
+  background-color: rgba(255, 255, 255, 0.8);
+  left: 0;
+  top: 0;
+  z-index: -1;
+}
+.design .title {
+  margin-bottom: 80px;
+}
+.design .title::before {
+  content: "For all  devices";
+}
+.design__wrapper-images {
+  position: relative;
+}
+.design__image-tablet {
+  margin: 0 auto;
+}
+.design__image-mobile {
+  position: absolute;
+  z-index: 3;
+  top: 210px;
+  right: 200px;
+}
+
+.work {
+  margin-bottom: 114px;
+}
+.work .title {
+  margin-bottom: 80px;
+}
+.work .title::before {
+  content: "Service";
+}
+.work .text {
+  margin-bottom: 50px;
+}
+.work__content {
+  display: flex;
+  gap: 30px;
+}
+.work__wrapper-items {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.work__item {
+  width: 100%;
+  border: 1px solid #C6CBCD;
+}
+.work__item__top {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  padding: 25px 0;
+}
+.work__item__wrapper-image {
+  height: 42px;
+  width: 42px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 18px;
+}
+.work__item__subtitle {
+  position: relative;
+  display: inline;
+}
+.work__item__subtitle::before,
+.work__item__subtitle ::after {
+  content: url("../images/expander-expand.svg");
+  display: inline-block;
+  position: absolute;
+  right: -40px;
+}
+.work__item__subtitle.active::after {
+  transform: rotate(90deg);
+}
+.work__item__subtitle.active + .work__item__text {
+  height: auto;
+}
+.work__item__bottom {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+.work__item__bottom .active {
+  height: 162px;
+  overflow-y: auto;
+  border-top: 1px solid #C6CBCD;
+}
+.work__item__text {
+  text-align: left;
+  margin-bottom: 0;
+  padding: 25px 0 25px 22px;
+}
+
+.slider {
+  background-color: #F8F8F8;
+}/*# sourceMappingURL=styles.css.map */

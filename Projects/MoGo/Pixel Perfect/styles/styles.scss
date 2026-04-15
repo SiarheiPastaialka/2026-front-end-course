@@ -1,0 +1,560 @@
+$primary-font: "Raleway", sans-serif;
+$banner-font: "Montserrat", sans-serif;
+$before-title-font: "Kaushan Script", cursive;
+
+@mixin font($fontFamily, $fontWeight, $fontSize, $lineHeight, $color) {
+    font-family: $fontFamily;
+    font-weight: $fontWeight;
+    font-size: $fontSize;
+    line-height: $lineHeight;
+    color: $color;
+}
+
+$bg-green: #95E1D3;
+$background-color-grey: #F8F8F8;
+$golden: #E4BE8D;
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+a,
+button {
+    cursor: pointer; 
+}
+
+.container {
+    margin: 0 auto;
+    max-width: 1170px;
+    text-align: center;
+}
+
+.title {
+    @include font($primary-font, 900, 36px, 42px, #2D3033);
+    text-transform: uppercase;
+    position: relative;
+
+    &::before {
+        content: '';
+        @include font ($before-title-font, 400, 30px, 44px, #2D3033);
+        position: absolute;
+        display: block;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        text-transform: none;
+    }
+
+    &::after {
+        content: '';
+        width: 170px;
+        border: 2px solid #F38281;
+        position: absolute;
+        display: block;
+        bottom: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+.subtitle {
+    @include font ($primary-font, 700, 24px, 28px, #2D3033);
+    text-transform: uppercase;
+}
+
+.text {
+    @include font ($primary-font, 400, 18px, 21px, #000); 
+}
+
+.header {
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    background-color: transparent;
+    position: fixed;
+
+    &__container { 
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        padding: 42px 0;
+    }
+
+    &__wrapper-logo {
+        display: flex;
+    }
+
+    &__menu {
+       
+        &__items { 
+            list-style: none;
+
+            /* Только c grid у меня максимально возможное попадание, хотя пришлось подгонять. */
+            display: grid;
+            grid-template-columns: repeat(5, 1fr) 24px 24px;
+            column-gap: 35px;
+
+
+            /* 1-ый вариант верстки меню с использьзованием технологии flex. С этим варианто вёрстка не соответствует Pixel Perfect и не понятно можно ли, используя эту технологию добиться соответствия.
+
+            justify-content: space-between;
+            gap: 35px;
+
+            */
+        }
+
+        &__item &__link {
+            padding: 7px;
+
+            /* 1-ый вариант верстки меню (см. подробности выше).
+            padding: 0 10px;
+            */
+
+            &:hover {
+                color: #F4BF87;
+
+                /* Это был один из вариантов сделать нижнее подчёркивание для item, а не самой ссылки.
+                &::after {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    border: 1px solid $golden;
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+
+                }
+                */
+            }
+
+        }
+
+        &__link {
+            text-transform: uppercase;
+            text-decoration: none;
+            @include font ($primary-font, 500, 14px, 16px, #fff);
+            position: relative;
+
+            /* 1-ый вариант верстки меню (см. подробности выше).
+            
+            padding: 10px;
+            */
+
+            &:hover {
+                color: $golden;
+                transition: color .2s linear;
+
+                &::after {
+                    content: '';
+                    width: 100%;
+                    border: 1px solid $golden;
+                    position: absolute;
+                    left: 0;
+                    bottom: 3px;
+                    transition: color .2s linear;
+                }
+                
+            }
+        }
+
+        &__icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 24px;
+            width: 24px;
+
+            &:hover img {
+                color: $golden;
+                transition: color .2s linear;
+
+            }
+        }
+    }
+}
+
+.main {
+    background-image: url("../images/main_background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    padding: 265px 0 0;
+    margin-bottom: 122px;
+
+    &::after {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        content: '';
+        background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+        left: 0;
+        top: 0;
+        z-index: 1;
+    }
+
+    &__banner {
+       @include font($banner-font, 700, 144px, 176px, #fff);
+       text-transform: uppercase;
+       margin-bottom: 125px;
+       position: relative;
+    
+        &::before {
+            content: 'Creative Template';
+            font-size: 60px;
+            top: -95px;
+            line-height: 93px;
+            text-transform: capitalize;
+            color: #fff;
+        }
+
+        &::after {
+            content: '';
+            border-color: #fff;
+            bottom: -55px;
+        }
+    }
+
+    & .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    &__button {
+        max-width: 370px;
+        width: 100%;
+        text-transform: uppercase;
+        @include font($primary-font, 700, 24px, 28px, #fff);
+        background-color: transparent;
+        border: 4px solid #fff;
+        padding: 22px 10px;
+        margin-bottom: 115px;
+
+        &:hover,
+        &:active {
+            color: $golden;
+            background-color: #fff;
+            transition: color .2s linear;
+        }
+
+        &:active {
+            border-color: $golden;
+        }
+    }
+
+}
+
+
+
+
+.about {
+
+  & .title {
+    margin-bottom: 80px;
+
+    &::before { 
+      content: 'What we do';
+    }
+
+  }
+
+  & .text {
+    margin-bottom: 80px;
+  }
+
+  &__wrapper-items {
+    display: flex;
+    gap: 30px;
+    justify-content: space-between;
+    margin-bottom: 72px;
+
+  }
+
+  &__item {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    &__link {
+        position: relative;
+        display: flex;
+        flex: 1;
+        width: 100%;
+        height: 100%;
+
+
+        & img {
+            display: block;
+        }
+
+            &:hover .about__item__overlay {
+            background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+            opacity: 0.9;
+        }
+
+        &:active .about__item__overlay {
+            background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+            opacity: 0.9;
+        }
+    }
+
+    &__image {
+        display: block;
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__overlay {
+        position: absolute;
+        top: -16px;
+        left: -16px;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s ease-in-out;
+        row-gap: 30px;
+    }
+
+    &__title {
+        @include font($primary-font, 500, 24px, 28px, #fff);
+        text-transform: uppercase;
+    }
+  }
+
+}
+
+.stats {
+    background-color: $bg-green;
+    padding-top: 34px;
+    margin-bottom: 120px;
+
+    & .container{
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        column-rule: solid 1px;
+        column-rule-color: #FFFFFF;
+    }
+
+    &__item{
+        border-right: 1px solid #FFFFFF;
+        padding-top: 50px;
+
+        &:nth-of-type(1){
+            border-left: 1px solid #FFFFFF;
+        }
+    }
+
+    &__title{
+        //Отступ нужно считать. Можно через padding сделать
+        @include font($primary-font, 700, 64px, 75px, #fff);
+        margin-bottom: 30px;
+    }
+
+    &__text {
+        //Отступ нужно считать. Можно через padding сделать
+        @include font($primary-font, 500, 24px, 28px, #fff);
+        margin-bottom: 30px;
+    }
+}
+
+.services {
+
+    margin-bottom: 150px;
+
+    & .title {
+        margin-bottom: 80px;
+
+        &::before { 
+            content: 'We work with';
+        }
+    }
+
+    &__wrapper-items {
+        display: grid;
+        grid-template-columns: repeat(3, 3fr);
+        row-gap: 140px;
+    }
+
+    &__item {
+        display: flex; ;
+        gap: 30px;
+
+        &__wrapper-image {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        &__content {
+            max-width: 270px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+
+            & .subtitle {
+                padding-top: 15px;
+            }
+        }
+    }
+
+}
+
+.design {
+    background-image: url("../images/design_background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    padding: 201px 0 57px;
+    margin-bottom: 122px;
+    z-index: -2;
+
+        &::after {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        content: '';
+        background-color: rgba(255, 255, 255, .8);
+        left: 0;
+        top: 0;
+        z-index: -1;
+    }
+
+    & .title {
+        margin-bottom: 80px;
+
+        &::before { 
+            content: 'For all  devices';
+        }
+    }
+
+    &__wrapper-images {
+        position: relative;    
+    }
+
+    &__image-tablet {
+        margin: 0 auto;
+    }
+
+    &__image-mobile {
+        position: absolute;
+        z-index: 3;
+        top: 210px;
+        right: 200px;
+        
+    }
+}
+
+.work {
+    margin-bottom: 114px;
+
+    & .title {
+        margin-bottom: 80px;
+
+        &::before { 
+            content: 'Service';
+        }
+    }
+
+    & .text {
+        margin-bottom: 50px;
+    }
+
+    &__content {
+        display: flex;
+        gap: 30px;
+    }
+
+    &__wrapper-items {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    &__item {
+        width: 100%;
+        border: 1px solid #C6CBCD;
+
+        &__top {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            padding: 25px 0;
+        }
+
+        &__wrapper-image {
+            height: 42px;
+            width: 42px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 18px;
+        }
+
+        &__subtitle {
+            position: relative;
+            display: inline;
+
+            &::before,
+            ::after {
+                content: url("../images/expander-expand.svg");
+                display: inline-block;
+                position: absolute;
+                right: -40px
+            }
+
+            &.active::after {
+                transform: rotate(90deg);
+            }
+        }
+
+        &__subtitle.active + .work__item__text {
+            height: auto;
+        }
+
+        &__bottom {
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease;
+
+            & .active {
+                height: 162px;
+                overflow-y: auto;
+                border-top: 1px solid #C6CBCD;
+                
+            }
+        }
+
+        &__text {
+            text-align: left;
+            margin-bottom: 0;
+            padding: 25px 0 25px 22px;
+        }
+    }
+
+}
+
+
+.slider {
+    background-color: $background-color-grey;
+}
