@@ -1,5 +1,5 @@
 $primary-font: "Raleway", sans-serif;
-$before-banner-font: "Montserrat", sans-serif;
+$banner-font: "Montserrat", sans-serif;
 $before-title-font: "Kaushan Script", cursive;
 
 @mixin font($fontFamily, $fontWeight, $fontSize, $lineHeight, $color) {
@@ -10,11 +10,18 @@ $before-title-font: "Kaushan Script", cursive;
     color: $color;
 }
 
-$background-color-green: #95E1D3;
+$bg-green: #95E1D3;
+$background-color-grey: #F8F8F8;
+$golden: #E4BE8D;
 
 * {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
+}
+
+::before,
+::after {
     box-sizing: border-box;
 }
 
@@ -78,10 +85,8 @@ button {
     &__container { 
         display: flex;
         justify-content: space-between;
-        align-items: center;
         position: relative;
         padding: 42px 0;
-
     }
 
     &__wrapper-logo {
@@ -91,28 +96,87 @@ button {
     &__menu {
        
         &__items { 
-            display: flex;
-            justify-content: space-between;
             list-style: none;
+
+            /* Только c grid у меня максимально возможное попадание, хотя пришлось подгонять. */
+            display: grid;
+            grid-template-columns: repeat(5, 1fr) 24px 24px;
+            column-gap: 35px;
+
+
+            /* 1-ый вариант верстки меню с использьзованием технологии flex. С этим варианто вёрстка не соответствует Pixel Perfect и не понятно можно ли, используя эту технологию добиться соответствия.
+
+            justify-content: space-between;
             gap: 35px;
+
+            */
+        }
+
+        &__item &__link {
+            padding: 7px;
+
+            /* 1-ый вариант верстки меню (см. подробности выше).
+            padding: 0 10px;
+            */
+
+            &:hover {
+                color: #F4BF87;
+
+                /* Это был один из вариантов сделать нижнее подчёркивание для item, а не самой ссылки.
+                &::after {
+                    content: '';
+                    display: block;
+                    width: 100%;
+                    border: 1px solid $golden;
+                    position: absolute;
+                    left: 0;
+                    bottom: 0;
+
+                }
+                */
+            }
+
         }
 
         &__link {
             text-transform: uppercase;
             text-decoration: none;
-            @include font ($primary-font, 600, 14px, 16px, #fff);
+            @include font ($primary-font, 500, 14px, 16px, #fff);
             position: relative;
 
+            /* 1-ый вариант верстки меню (см. подробности выше).
+            
+            padding: 10px;
+            */
+
             &:hover {
-                color: #F4BF87;
+                color: $golden;
+                transition: color .2s linear;
 
                 &::after {
                     content: '';
-                    width: 85px;
-                    border: 1px solid #F4BF87;
+                    width: 100%;
+                    border: 1px solid $golden;
                     position: absolute;
-                    display: block;
+                    left: 0;
+                    bottom: 3px;
+                    transition: color .2s linear;
                 }
+                
+            }
+        }
+
+        &__icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 24px;
+            width: 24px;
+
+            &:hover img {
+                color: $golden;
+                transition: color .2s linear;
+
             }
         }
     }
@@ -124,7 +188,7 @@ button {
     background-position: center;
     background-size: cover;
     position: relative;
-    padding: 201px 0 201px;
+    padding: 265px 0 0;
     margin-bottom: 122px;
 
     &::after {
@@ -140,15 +204,15 @@ button {
     }
 
     &__banner {
-       @include font($before-banner-font, 700, 144px, 176px, #FFFFFF);
+       @include font($banner-font, 700, 144px, 176px, #fff);
        text-transform: uppercase;
-       margin-bottom: 116px;
+       margin-bottom: 125px;
        position: relative;
     
         &::before {
             content: 'Creative Template';
             font-size: 60px;
-            top: -60px;
+            top: -95px;
             line-height: 93px;
             text-transform: capitalize;
             color: #fff;
@@ -157,6 +221,7 @@ button {
         &::after {
             content: '';
             border-color: #fff;
+            bottom: -55px;
         }
     }
 
@@ -173,9 +238,24 @@ button {
         background-color: transparent;
         border: 4px solid #fff;
         padding: 22px 10px;
+        margin-bottom: 115px;
+
+        &:hover,
+        &:active {
+            color: $golden;
+            background-color: #fff;
+            transition: color .2s linear;
+        }
+
+        &:active {
+            border-color: $golden;
+        }
     }
 
 }
+
+
+
 
 .about {
 
@@ -259,7 +339,7 @@ button {
 }
 
 .stats {
-    background-color: $background-color-green;
+    background-color: $bg-green;
     padding-top: 34px;
     margin-bottom: 120px;
 
@@ -380,7 +460,14 @@ button {
 
     &__image-mobile {
         position: absolute;
-
         z-index: 3;
     }
+}
+
+.works {
+    margin-bottom: 114px;
+}
+
+.slider {
+    background-color: $background-color-grey;
 }
