@@ -55,6 +55,8 @@ button {
   bottom: -40px;
   left: 50%;
   transform: translateX(-50%);
+  /* А почему не margin: 0 auto?
+  */
 }
 
 .subtitle {
@@ -142,7 +144,8 @@ button {
 }
 .header__menu__link:hover {
   color: #E4BE8D;
-  transition: color 0.2s linear;
+  transition: color 0.2s linear; /* можно указывать значение all, чтобы задать transition для всех свойств или указывать через запятую свойства, для которых нужен transition.
+/* Полезно ещё и для background.*/
 }
 .header__menu__link:hover::after {
   content: "";
@@ -173,6 +176,8 @@ button {
   position: relative;
   padding: 265px 0 0;
   margin-bottom: 122px;
+  /* Можно попробовать ч/з flex-direction: column и расположить его в центре.
+  */
 }
 .main::after {
   display: block;
@@ -194,6 +199,8 @@ button {
   text-transform: uppercase;
   margin-bottom: 125px;
   position: relative;
+  /* Можно добавить контейнер для баннера и ограничить ему ширину.
+  */
 }
 .main__banner::before {
   content: "Creative Template";
@@ -711,6 +718,9 @@ button {
   bottom: -35px;
 }
 
+.blog {
+  margin-bottom: 85px;
+}
 .blog__wrapper-items {
   display: flex;
   justify-content: space-between;
@@ -786,8 +796,45 @@ button {
   width: 100%;
   text-align: left;
 }
+.footer__subtitle {
+  margin-bottom: 50px;
+}
 .footer__text-left {
   color: #C6CBCD;
+}
+.footer__blogposts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.footer__wrapper-blogpost {
+  display: flex;
+  gap: 30px;
+}
+.footer__blogpost__text {
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 21px;
+  color: #2D3033;
+  text-align: left;
+  margin-bottom: 20px;
+}
+.footer__date {
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 15px;
+  color: #2D3033;
+}
+.footer__instagram__link {
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 15px;
+  color: #2D3033;
+  text-transform: uppercase;
+  text-decoration: underline;
 }
 .footer__copyright {
   text-align: center;

@@ -63,6 +63,8 @@ button {
         bottom: -40px;
         left: 50%;
         transform: translateX(-50%);
+        /* А почему не margin: 0 auto?
+        */
     }
 }
 
@@ -152,7 +154,8 @@ button {
 
             &:hover {
                 color: $golden;
-                transition: color .2s linear;
+                transition: color .2s linear; /* можно указывать значение all, чтобы задать transition для всех свойств или указывать через запятую свойства, для которых нужен transition.
+                /* Полезно ещё и для background.*/
 
                 &::after {
                     content: '';
@@ -191,6 +194,8 @@ button {
     position: relative;
     padding: 265px 0 0;
     margin-bottom: 122px;
+    /* Можно попробовать ч/з flex-direction: column и расположить его в центре.
+    */
 
     &::after {
         display: block;
@@ -209,6 +214,8 @@ button {
        text-transform: uppercase;
        margin-bottom: 125px;
        position: relative;
+       /* Можно добавить контейнер для баннера и ограничить ему ширину.
+       */
     
         &::before {
             content: 'Creative Template';
@@ -832,6 +839,8 @@ button {
 
 .blog {
 
+    margin-bottom: 85px;
+
     &__wrapper-items {
         display: flex;
         justify-content: space-between;
@@ -916,10 +925,42 @@ button {
         text-align: left;
     }
 
+    &__subtitle {
+        margin-bottom: 50px;
+    }
+
     &__text {
         &-left {
             color: #C6CBCD;
         }
+    }
+
+    &__blogposts {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__wrapper-blogpost {
+        display: flex;
+        gap: 30px;
+    }
+
+    &__blogpost__text {
+        @include font($primary-font, 700, 18px, 21px, #2D3033);
+        text-align: left;
+        margin-bottom: 20px;
+
+    }
+
+    &__date {
+        @include font($primary-font, 400, 13px, 15px, #2D3033);
+    }
+
+    &__instagram__link {
+        @include font($primary-font, 400, 13px, 15px, #2D3033);
+        text-transform: uppercase;
+        text-decoration: underline;
     }
 
     &__copyright {
