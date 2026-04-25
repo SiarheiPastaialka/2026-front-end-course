@@ -168,6 +168,39 @@ button {
   transition: color 0.2s linear;
 }
 
+.slider {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Raleway", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 21px;
+  color: #F9EFCF;
+  text-transform: uppercase;
+  align-items: flex-start;
+}
+.slider__item {
+  max-width: 270px;
+  width: 100%;
+  padding: 20px 0;
+  border-top: 3px solid #fff;
+  text-align: left;
+  position: relative;
+}
+.slider__item::before {
+  position: absolute;
+  width: 70px;
+  content: "";
+  left: 0;
+  top: -3px;
+  border-top: 3px solid #F38281;
+}
+.slider__item span {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 42px;
+}
+
 .main {
   background-image: url("../images/main_background.png");
   background-repeat: no-repeat;
@@ -796,11 +829,95 @@ button {
   width: 100%;
   text-align: left;
 }
+.footer__wrapper-logo {
+  margin-bottom: 50px;
+}
 .footer__subtitle {
   margin-bottom: 50px;
 }
 .footer__text-left {
   color: #C6CBCD;
+  margin-bottom: 50px;
+}
+.footer__socialmedia {
+  margin-bottom: 46px;
+}
+.footer__socialmedia__counter {
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 30px;
+  color: #2D3033;
+  font-style: italic;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+.footer__socialmedia__counter span {
+  font-weight: 700;
+  font-style: normal;
+}
+.footer__socialmedia__counter-value {
+  font-size: 36px;
+}
+.footer__socialmedia__links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  justify-content: space-between;
+  border-top: 1px solid #C6CBCD;
+  padding-top: 10px;
+}
+.footer__socialmedia__text {
+  display: inline;
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 15px;
+  color: #C6CBCD;
+  text-transform: capitalize;
+  font-style: italic;
+}
+.footer__socialmedia__wrapper-items {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+}
+.footer__socialmedia__item {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.footer__form {
+  display: flex;
+}
+.footer__form input {
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 21px;
+  color: #C6CBCD;
+  text-transform: capitalize;
+  text-align: center;
+  border: 1px solid #C6CBCD;
+  border-right: none;
+  padding: 16px;
+  max-width: 235px;
+  width: 100%;
+}
+.footer__form__button {
+  font-family: "Raleway", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 21px;
+  color: #fff;
+  text-transform: uppercase;
+  background-color: #95E1D3;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  max-width: 135px;
 }
 .footer__blogposts {
   display: flex;

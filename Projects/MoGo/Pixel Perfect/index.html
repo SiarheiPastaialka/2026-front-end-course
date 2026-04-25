@@ -61,6 +61,20 @@
         <div class="container">
             <h1 class="main__banner title">Welcome<br>to MoGo</h1>
             <button class="main__button">learn more</button>
+            <div class="slider">
+                <div class="slider__item">
+                    <span>01</span> intro
+                </div>
+                <div class="slider__item">
+                    <span>02</span> work
+                </div>
+                <div class="slider__item">
+                    <span>03</span> about
+                </div>
+                <div class="slider__item">
+                    <span>04</span> contacts
+                </div>
+            </div>
         </div>
     </section>
     <section class="about">
@@ -867,7 +881,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
@@ -877,14 +890,90 @@
         <div class="container">
             <div class="footer__wrapper-parts">
                 <div class="footer__left footer__part">
-                    <picture class="footer__logo">
-                        <source media="(max-width: 768px)" srcset="images/mobile/logo-footer.svg">
-                        <source media="(max-width: 1024px)" srcset="images/tablet/logo-footer.svg">
-                        <img src="images/logo-footer.svg" alt="">
-                    </picture>
+                    <div class="footer__wrapper-logo">
+                        <picture class="footer__logo">
+                            <source media="(max-width: 768px)" srcset="images/mobile/logo-footer.svg">
+                            <source media="(max-width: 1024px)" srcset="images/tablet/logo-footer.svg">
+                            <img src="images/logo-footer.svg" alt="">
+                        </picture>
+                    </div>
                     <p class="footer__text-left text">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque quis proin varius vitae leo eget tincidunt duis amet. Et amet dis vel imperdiet volutpat mauris est leo cursus.
                     </p>
+                    <div class="footer__socialmedia">
+                        <h4 class="footer__socialmedia__counter">
+                            <span class="footer__socialmedia__counter-value">15</span><span>k</span> followers
+                        </h4>
+                        <div class="footer__socialmedia__links">
+                            <p class="footer__socialmedia__text">
+                                follow us
+                            </p>
+                            <div class="footer__socialmedia__wrapper-items">
+                                <a class="footer__socialmedia__item" href="https://www.facebook.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-1.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-1.svg">
+                                        <img src="images/footer-socialmedia-1.svg" alt="">
+                                    </picture>
+                                </a>
+                                <a class="footer__socialmedia__item" href="https://x.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-2.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-2.svg">
+                                        <img src="images/footer-socialmedia-2.svg" alt="">
+                                    </picture>
+                                </a>
+                                <a class="footer__socialmedia__item" href="https://www.facebook.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-3.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-3.svg">
+                                        <img src="images/footer-socialmedia-3.svg" alt="">
+                                    </picture>
+                                </a>
+                                <a class="footer__socialmedia__item" href="https://www.facebook.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-4.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-4.svg">
+                                        <img src="images/footer-socialmedia-4.svg" alt="">
+                                    </picture>
+                                </a>
+                                <a class="footer__socialmedia__item" href="https://www.facebook.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-5.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-5.svg">
+                                        <img src="images/footer-socialmedia-5.svg" alt="">
+                                    </picture>
+                                </a>
+                                <a class="footer__socialmedia__item" href="https://www.facebook.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-6.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-6.svg">
+                                        <img src="images/footer-socialmedia-6.svg" alt="">
+                                    </picture>
+                                </a>
+                                <a class="footer__socialmedia__item" href="https://www.facebook.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-7.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-7.svg">
+                                        <img src="images/footer-socialmedia-7.svg" alt="">
+                                    </picture>
+                                </a>
+                                <a class="footer__socialmedia__item" href="https://www.facebook.com/">
+                                    <picture>
+                                        <source media="(max-width: 768px)" srcset="images/mobile/footer-socialmedia-8.svg">
+                                        <source media="(max-width: 1024px)" srcset="images/tablet/footer-socialmedia-8.svg">
+                                        <img src="images/footer-socialmedia-8.svg" alt="">
+                                    </picture>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="footer__form" action="/submit" method="POST">
+                        <div class="footer__form__group">
+                            <input type="email" id="email" name="user__email" placeholder="your email">                               
+                        </div>
+                        <button class="footer__form__button">subscribe</button>
+                    </form>
                 </div>
                 <div class="footer__center footer__part">
                     <h3 class="footer__subtitle subtitle">
@@ -999,7 +1088,6 @@
             </p>
         </div>
     </footer>
-    </div>
     <script src="js/accordion.js"></script>
 </body>
 </html>

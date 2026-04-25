@@ -186,6 +186,44 @@ button {
     }
 }
 
+.slider {
+    display: flex;
+    justify-content: space-between;
+    @include font ($primary-font, 500, 18px, 21px, #F9EFCF);
+    text-transform: uppercase;
+    align-items: flex-start;
+
+
+
+    &__item {
+        max-width: 270px;
+        width: 100%;
+        padding: 20px 0;
+        border-top: 3px solid #fff;
+        text-align: left;
+        position: relative;
+
+        &::before {
+            position: absolute;
+            width: 70px;
+            content: '';
+            left: 0;
+            top: -3px;
+            border-top: 3px solid #F38281;
+
+        }
+
+
+        & span {
+            font-weight: 700;
+            font-size: 36px;
+            line-height: 42px;
+        }
+    }
+
+}
+
+
 .main {
     background-image: url("../images/main_background.png");
     background-repeat: no-repeat;
@@ -717,11 +755,6 @@ button {
             grid-column: 3 / 4;
         }
         
-
-        &__image {
-
-        }
-
         & img {
             display: block;
             width: 100%;
@@ -925,14 +958,100 @@ button {
         text-align: left;
     }
 
+    &__wrapper-logo {
+        margin-bottom: 50px;
+    }
+
     &__subtitle {
         margin-bottom: 50px;
     }
 
     &__text {
+
         &-left {
             color: #C6CBCD;
+            margin-bottom: 50px;
         }
+    }
+
+    &__socialmedia {
+        margin-bottom: 46px;
+
+        &__counter {
+            @include font($primary-font, 400, 18px, 30px, #2D3033);
+            font-style: italic;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+
+            & span {
+                font-weight: 700;
+                font-style: normal;
+            }
+
+            &-value {
+                font-size: 36px;
+            }
+        }
+
+        &__links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            justify-content: space-between;
+            border-top: 1px solid #C6CBCD;
+            padding-top: 10px;
+        }
+
+        &__text {
+            display: inline;
+            @include font($primary-font, 400, 13px, 15px, #C6CBCD);
+            text-transform: capitalize;
+            font-style: italic;
+        }
+
+
+
+        &__wrapper-items {
+            display: flex;
+            justify-content: flex-end;
+            gap: 11px;
+        }
+
+        &__item {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    }
+
+    &__form {
+        display: flex;
+        
+
+        & input {
+            @include font($primary-font, 400, 18px, 21px, #C6CBCD);
+            text-transform: capitalize;
+            text-align: center;
+            border: 1px solid #C6CBCD;
+            border-right: none;
+            padding: 16px;
+            max-width: 235px;
+            width: 100%;
+        }
+
+        &__button {
+            @include font($primary-font, 700, 18px, 21px, #fff);
+            text-transform: uppercase;
+            background-color: $bg-green;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            max-width: 135px;
+        }
+
     }
 
     &__blogposts {
