@@ -193,8 +193,6 @@ button {
     text-transform: uppercase;
     align-items: flex-start;
 
-
-
     &__item {
         max-width: 270px;
         width: 100%;
@@ -603,6 +601,78 @@ button {
 
 .reviews {
     background-color: $background-color-grey;
+    margin-bottom: 100px;
+    padding: 42px 0;
+
+    & .slider {
+        justify-content: center;
+        position: relative;
+
+        &__slide {
+            display: flex;
+            gap: 30px;
+        }
+
+        &__photo-wrapper {
+            display: flex;
+            height: 170px;
+            width: 170px;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid $bg-green;
+        }
+
+        &__content-wrapper {
+            text-align: left;
+            max-width: 770px;
+            width: 100%;
+        }
+
+        &__text {
+            @include font($primary-font, 500, 24px, 28px, #A9AFB1);
+            font-style: italic;
+            margin-bottom: 28px;
+            position: relative;
+            text-transform: none;
+
+            &::after {
+                content: '';
+                border: 2px solid #F38281;
+                position: absolute;
+                display: block;
+                left: 0;
+                bottom: -50px;
+                width: 70px;
+            }
+        }
+
+        &__title {
+            @include font($before-title-font, 400, 30px, 44px, #000);
+            margin-left: 150px;
+            text-transform: capitalize;
+        }
+
+        &__button-left,
+        &__button-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: transparent;
+            border: none;
+            height: 42px;
+            width: 42px;
+            position: absolute;
+            top: 75px;
+        }
+
+        &__button-left {
+            left: 0;
+        }
+
+        &__button-right {
+            right: 0;
+        }
+    }
 }
 
 .team {
@@ -800,8 +870,80 @@ button {
     }
 }
 
-.slider2 {
+.reviews2 {
+    background-color: #fff;
+    margin-bottom: 100px;
+    padding: 42px 0;
 
+    & .slider {
+        justify-content: center;
+        position: relative;
+
+        &__slide {
+            display: flex;
+            gap: 30px;
+        }
+
+        &__photo-wrapper {
+            display: flex;
+            height: 170px;
+            width: 170px;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        &__content-wrapper {
+            text-align: left;
+            max-width: 770px;
+            width: 100%;
+        }
+
+        &__text {
+            @include font($primary-font, 500, 24px, 28px, #A9AFB1);
+            font-style: italic;
+            margin-bottom: 28px;
+            position: relative;
+            text-transform: none;
+
+            &::after {
+                content: '';
+                border: 2px solid #F38281;
+                position: absolute;
+                display: block;
+                left: 0;
+                bottom: -50px;
+                width: 70px;
+            }
+        }
+
+        &__title {
+            @include font($before-title-font, 400, 30px, 44px, #000);
+            margin-left: 150px;
+            text-transform: capitalize;
+        }
+
+        &__button-left,
+        &__button-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: transparent;
+            border: none;
+            height: 42px;
+            width: 42px;
+            position: absolute;
+            top: 75px;
+        }
+
+        &__button-left {
+            left: 0;
+        }
+
+        &__button-right {
+            right: 0;
+        }
+    }
 }
 
 .feedback {
