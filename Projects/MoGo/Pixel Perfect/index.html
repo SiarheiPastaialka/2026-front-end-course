@@ -24,19 +24,19 @@
             <nav class="header__menu">
                 <ul class="header__menu__items">
                     <li class="header__menu__item">
-                        <a class="header__menu__link" href="#about">about</a>
+                        <a class="header__menu__link" href="#about" target="_self">about</a>
                     </li>
                     <li class="header__menu__item">
-                        <a class="header__menu__link" href="#service">service</a>
+                        <a class="header__menu__link" href="#service" target="_self">service</a>
                     </li>
                     <li class="header__menu__item">
-                        <a class="header__menu__link" href="#work">work</a>
+                        <a class="header__menu__link" href="#work" target="_self">work</a>
                     </li>
                     <li class="header__menu__item">
-                        <a class="header__menu__link" href="#blog">blog</a>
+                        <a class="header__menu__link" href="#blog" target="_self">blog</a>
                     </li>
                     <li class="header__menu__item">
-                        <a class="header__menu__link" href="#contact">contact</a>
+                        <a class="header__menu__link" href="#contact" target="_self">contact</a>
                     </li>
                     <li class="header__menu__item">
                         <a class="header__menu__icon">
@@ -58,32 +58,34 @@
             </nav>
         </div>
     </header>
-    <section class="main">
+    <section class="intro">
         <div class="container">
-            <h1 class="main__banner title">Welcome<br>to MoGo</h1>
-            <button class="main__button">learn more</button>
-            <div class="slider">
-                <div class="slider__item">
+            <h1 class="intro__title title">
+                <span>Welcome</span><br>to MoGo
+            </h1>
+            <button class="intro__button">learn more</button>
+            <div class="slider-progress">
+                <div class="slider-progress__item">
                     <span>01</span> intro
                 </div>
-                <div class="slider__item">
+                <div class="slider-progress__item">
                     <span>02</span> work
                 </div>
-                <div class="slider__item">
+                <div class="slider-progress__item">
                     <span>03</span> about
                 </div>
-                <div class="slider__item">
+                <div class="slider-progress__item">
                     <span>04</span> contacts
                 </div>
             </div>
         </div>
     </section>
-    <section class="about">
+    <section class="about" id="about">
         <div class="container">
-            <h2 class="title">
+            <h2 class="about__title title">
                 story about us
             </h2>
-            <p class="text">
+            <p class="about__text text">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eu facilisis sed venenatis lacus. Eget sit ridiculus facilisi amet. Dis sapien ipsum enim dui fermentum viverra dolor sit. Aliquet congue sit fermentum risus feugiat.
             </p>
             <div class="about__wrapper-items">
@@ -175,21 +177,21 @@
             </div>
         </div>
     </div>
-    <section class="services">
+    <section class="service" id="service">
         <div class="container">
-            <h2 class="title">
+            <h2 class="service__title title">
                 amazing services
             </h2>
-            <div class="services__wrapper-items">
-                <div class="services__item">
-                    <div class="services__item__wrapper-image">
-                        <picture class="services__item__image">
+            <div class="service__wrapper-items">
+                <div class="service__item">
+                    <div class="service__item__wrapper-image">
+                        <picture class="service__item__image">
                             <source media="(max-width: 768px)" srcset="images/mobile/service-1.svg">
                             <source media="(max-width: 1024px)" srcset="images/tablet/service-1.svg">
                             <img src="images/service-1.svg" alt="Photography">
                         </picture>
                     </div>
-                    <div class="services__item__content">
+                    <div class="service__item__content">
                         <h3 class="subtitle">
                             photography
                         </h3>
@@ -198,15 +200,15 @@
                         </p>
                     </div>
                 </div>
-                <div class="services__item">
-                    <div class="services__item__wrapper-image">
-                        <picture class="services__item__image">
+                <div class="service__item">
+                    <div class="service__item__wrapper-image">
+                        <picture class="service__item__image">
                             <source media="(max-width: 768px)" srcset="images/mobile/service-2.svg">
                             <source media="(max-width: 1024px)" srcset="images/tablet/service-2.svg">
                             <img src="images/service-2.svg" alt="Web Design">
                         </picture>
                     </div>
-                    <div class="services__item__content">
+                    <div class="service__item__content">
                         <h3 class="subtitle">
                             web design
                         </h3>
@@ -215,15 +217,15 @@
                         </p>
                     </div>
                 </div>
-                <div class="services__item">
-                    <div class="services__item__wrapper-image">
-                        <picture class="services__item__image">
+                <div class="service__item">
+                    <div class="service__item__wrapper-image">
+                        <picture class="service__item__image">
                             <source media="(max-width: 768px)" srcset="images/mobile/service-3.svg">
                             <source media="(max-width: 1024px)" srcset="images/tablet/service-3.svg">
                             <img src="images/service-3.svg" alt="Creativity">
                         </picture>
                     </div>
-                    <div class="services__item__content">
+                    <div class="service__item__content">
                         <h3 class="subtitle">
                             creativity
                         </h3>
@@ -232,15 +234,15 @@
                         </p>
                     </div>
                 </div>
-                <div class="services__item">
-                    <div class="services__item__wrapper-image">
-                        <picture class="services__item__image">
+                <div class="service__item">
+                    <div class="service__item__wrapper-image">
+                        <picture class="service__item__image">
                             <source media="(max-width: 768px)" srcset="images/mobile/service-4.svg">
                             <source media="(max-width: 1024px)" srcset="images/tablet/service-4.svg">
                             <img src="images/service-4.svg" alt="SEO">
                         </picture>
                     </div>
-                    <div class="services__item__content">
+                    <div class="service__item__content">
                         <h3 class="subtitle">
                             seo
                         </h3>
@@ -249,15 +251,15 @@
                         </p>
                     </div>
                 </div>
-                <div class="services__item">
-                    <div class="services__item__wrapper-image">
-                        <picture class="services__item__image">
+                <div class="service__item">
+                    <div class="service__item__wrapper-image">
+                        <picture class="service__item__image">
                             <source media="(max-width: 768px)" srcset="images/mobile/service-5.svg">
                             <source media="(max-width: 1024px)" srcset="images/tablet/service-5.svg">
                             <img src="images/service-5.svg" alt="CSS/HTML">
                         </picture>
                     </div>
-                    <div class="services__item__content">
+                    <div class="service__item__content">
                         <h3 class="subtitle">
                             css/html
                         </h3>
@@ -266,15 +268,15 @@
                         </p>
                     </div>
                 </div>
-                <div class="services__item">
-                    <div class="services__item__wrapper-image">
-                        <picture class="services__item__image">
+                <div class="service__item">
+                    <div class="service__item__wrapper-image">
+                        <picture class="service__item__image">
                             <source media="(max-width: 768px)" srcset="images/mobile/service-6.svg">
                             <source media="(max-width: 1024px)" srcset="images/tablet/service-6.svg">
                             <img src="images/service-6.svg" alt="Digital">
                         </picture>
                     </div>
-                    <div class="services__item__content">
+                    <div class="service__item__content">
                         <h3 class="subtitle">
                             digital
                         </h3>
@@ -288,7 +290,7 @@
     </section>
     <section class="design">
         <div class="container">
-            <h2 class="title">unique design</h2>
+            <h2 class="design__title title">unique design</h2>
             <div class="design__wrapper-images">
                 <!--
                 <div class="design__wrapper__image-tablet">
@@ -299,9 +301,9 @@
             </div>
         </div>
     </section>
-    <section class="work">
+    <section class="work" id="work">
         <div class="container">
-            <h2 class="title">
+            <h2 class="work__title title">
                 what we do
             </h2>
             <p class="work__text text">
@@ -330,20 +332,48 @@
                              </div>
                             <h3 class="work__item__subtitle subtitle">creativity</h3>
                         </div>
-                        <div class="work__item__bottom">
-                            <p class="work__item__text text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros, nunc, rhoncus, id tincidunt tellus rhoncus ornare. Amet, et elementum enim mattis. Purus volutpat sagittis ut adipiscing congue euismod sit enim fringilla. Proin viverra nibh in vel ut pulvinar nec senectus. Justo, id ac facilisis fringilla fermentum sed nunc aenean.</p>
-                        </div>
                     </div>
                     <div class="work__item">
                         <div class="work__item__top">
                             <div class="work__item__wrapper-image">
                                 <img src="images/work-1.svg" alt="Web Design">
-                             </div>
+                            </div>
                             <h3 class="work__item__subtitle subtitle">web design</h3>
+                        </div>
+                    </div>
+                    <!--"Это изначальный ваиант, с которым должен был работать скрипт JS."
+                    <div class="work__item">
+                        <div class="work__item__top">
+                            <div class="work__item__wrapper-image">
+                                <img src="images/work-1.svg" alt="Photography">
+                            </div>
+                            <h3 class="work__item__subtitle subtitle active">photography</h3>
                         </div>
                         <div class="work__item__bottom">
                             <p class="work__item__text text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros, nunc, rhoncus, id tincidunt tellus rhoncus ornare. Amet, et elementum enim mattis. Purus volutpat sagittis ut adipiscing congue euismod sit enim fringilla. Proin viverra nibh in vel ut pulvinar nec senectus. Justo, id ac facilisis fringilla fermentum sed nunc aenean.</p>
                         </div>
+                    </div>                        
+                    <div class="work__item__top">
+                        <div class="work__item__wrapper-image">
+                            <img src="images/work-2.svg" alt="Creativity">
+                            </div>
+                        <h3 class="work__item__subtitle subtitle">creativity</h3>
+                    </div>
+                    <div class="work__item__bottom">
+                        <p class="work__item__text text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros, nunc, rhoncus, id tincidunt tellus rhoncus ornare. Amet, et elementum enim mattis. Purus volutpat sagittis ut adipiscing congue euismod sit enim fringilla. Proin viverra nibh in vel ut pulvinar nec senectus. Justo, id ac facilisis fringilla fermentum sed nunc aenean.</p>
+                    </div>
+                </div>
+                <div class="work__item">
+                    <div class="work__item__top">
+                        <div class="work__item__wrapper-image">
+                            <img src="images/work-1.svg" alt="Web Design">
+                            </div>
+                        <h3 class="work__item__subtitle subtitle">web design</h3>
+                    </div>
+                    <div class="work__item__bottom">
+                        <p class="work__item__text text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eros, nunc, rhoncus, id tincidunt tellus rhoncus ornare. Amet, et elementum enim mattis. Purus volutpat sagittis ut adipiscing congue euismod sit enim fringilla. Proin viverra nibh in vel ut pulvinar nec senectus. Justo, id ac facilisis fringilla fermentum sed nunc aenean.</p>
+                    </div>
+                    -->
                     </div>
                 </div>
             </div>
@@ -951,6 +981,14 @@
         </div>
     </section>
     <div class="map">
+        <div class="map__wrapper">
+            <picture class="map__icon">
+                <source media="(max-width: 768px)" srcset="images/mobile/map-icon.svg">
+                <source media="(max-width: 1024px)" srcset="images/tablet/map-icon.svg">
+                <img src="images/map-icon.svg" alt="">
+            </picture>
+            <h2 class="map__title title">Latest blog</h2>
+        </div>
     </div>
     <footer class="footer">
         <div class="container">

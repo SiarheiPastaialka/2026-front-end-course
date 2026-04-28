@@ -1,6 +1,5 @@
-$primary-font: "Raleway", sans-serif;
-$banner-font: "Montserrat", sans-serif;
-$before-title-font: "Kaushan Script", cursive;
+$font-primary: "Raleway", sans-serif;
+$font-suptitle: "Kaushan Script", cursive;
 
 @mixin font($fontFamily, $fontWeight, $fontSize, $lineHeight, $color) {
     font-family: $fontFamily;
@@ -10,9 +9,11 @@ $before-title-font: "Kaushan Script", cursive;
     color: $color;
 }
 
-$bg-green: #95E1D3;
-$background-color-grey: #F8F8F8;
 $golden: #E4BE8D;
+$color-mint: #95E1D3;
+$color-white: #fff;
+$background-color-grey: #F8F8F8;
+
 
 * {
     padding: 0;
@@ -38,18 +39,16 @@ button {
 }
 
 .title {
-    @include font($primary-font, 900, 36px, 42px, #2D3033);
+    @include font($font-primary, 900, 36px, 42px, #2D3033);
     text-transform: uppercase;
     position: relative;
 
     &::before {
         content: '';
-        @include font ($before-title-font, 400, 30px, 44px, #2D3033);
+        @include font ($font-suptitle, 400, 30px, 44px, #2D3033);
         position: absolute;
         display: block;
-        top: -60px;
-        left: 50%;
-        transform: translateX(-50%);
+        top: -80px; 
         width: 100%;
         text-transform: none;
     }
@@ -60,7 +59,7 @@ button {
         border: 2px solid #F38281;
         position: absolute;
         display: block;
-        bottom: -40px;
+        bottom: -42px;
         left: 50%;
         transform: translateX(-50%);
         /* А почему не margin: 0 auto?
@@ -69,12 +68,12 @@ button {
 }
 
 .subtitle {
-    @include font ($primary-font, 700, 24px, 28px, #2D3033);
+    @include font ($font-primary, 700, 24px, 28px, #2D3033);
     text-transform: uppercase;
 }
 
 .text {
-    @include font ($primary-font, 400, 18px, 21px, #000); 
+    @include font ($font-primary, 400, 18px, 21px, #000); 
 }
 
 .header {
@@ -83,7 +82,10 @@ button {
     width: 100%;
     z-index: 2;
     background-color: transparent;
+    /* Это свойство можно использовать в своём варианте.
     position: fixed;
+    */
+    position: absolute;
 
     &__container { 
         display: flex;
@@ -104,7 +106,7 @@ button {
             /* Только c grid у меня максимально возможное попадание, хотя пришлось подгонять. */
             display: grid;
             grid-template-columns: repeat(5, 1fr) 24px 24px;
-            column-gap: 35px;
+            column-gap: 34px;
 
 
             /* 1-ый вариант верстки меню с использьзованием технологии flex. С этим варианто вёрстка не соответствует Pixel Perfect и не понятно можно ли, используя эту технологию добиться соответствия.
@@ -144,7 +146,7 @@ button {
         &__link {
             text-transform: uppercase;
             text-decoration: none;
-            @include font ($primary-font, 500, 14px, 16px, #fff);
+            @include font ($font-primary, 500, 14px, 16px, $color-white);
             position: relative;
 
             /* 1-ый вариант верстки меню (см. подробности выше).
@@ -186,50 +188,14 @@ button {
     }
 }
 
-.slider {
-    display: flex;
-    justify-content: space-between;
-    @include font ($primary-font, 500, 18px, 21px, #F9EFCF);
-    text-transform: uppercase;
-    align-items: flex-start;
-
-    &__item {
-        max-width: 270px;
-        width: 100%;
-        padding: 20px 0;
-        border-top: 3px solid #fff;
-        text-align: left;
-        position: relative;
-
-        &::before {
-            position: absolute;
-            width: 70px;
-            content: '';
-            left: 0;
-            top: -3px;
-            border-top: 3px solid #F38281;
-
-        }
-
-
-        & span {
-            font-weight: 700;
-            font-size: 36px;
-            line-height: 42px;
-        }
-    }
-
-}
-
-
-.main {
-    background-image: url("../images/main_background.png");
+.intro {
+    background-image: url("../images/intro-bg.png");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
     position: relative;
-    padding: 265px 0 0;
-    margin-bottom: 122px;
+    padding-top: 267px;
+    margin-bottom: 140px;
     /* Можно попробовать ч/з flex-direction: column и расположить его в центре.
     */
 
@@ -245,27 +211,35 @@ button {
         z-index: 1;
     }
 
-    &__banner {
-       @include font($banner-font, 700, 144px, 176px, #fff);
-       text-transform: uppercase;
-       margin-bottom: 125px;
-       position: relative;
-       /* Можно добавить контейнер для баннера и ограничить ему ширину.
-       */
     
+    &__title {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 144px;
+        line-height: 176px;
+        color: $color-white;
+        text-transform: uppercase;
+        margin-bottom: 125px;
+        position: relative;
+        /* Можно добавить контейнер для баннера и ограничить ему ширину.*/
+        
+        & span {
+            padding-right: 40px;
+        }
+
         &::before {
             content: 'Creative Template';
-            font-size: 60px;
+            font-size: 64px;
             top: -95px;
             line-height: 93px;
             text-transform: capitalize;
-            color: #fff;
+            color: $color-white;
         }
 
         &::after {
             content: '';
-            border-color: #fff;
-            bottom: -55px;
+            border-color: $color-white;
+            bottom: -53px;
         }
     }
 
@@ -278,16 +252,16 @@ button {
         max-width: 370px;
         width: 100%;
         text-transform: uppercase;
-        @include font($primary-font, 700, 24px, 28px, #fff);
+        @include font($font-primary, 700, 24px, 28px, $color-white);
         background-color: transparent;
-        border: 4px solid #fff;
+        border: 4px solid $color-white;
         padding: 22px 10px;
-        margin-bottom: 115px;
+        margin-bottom: 112px;
 
         &:hover,
         &:active {
             color: $golden;
-            background-color: #fff;
+            background-color: $color-white;
             transition: color .2s linear;
         }
 
@@ -298,130 +272,155 @@ button {
 
 }
 
+.slider-progress {
+    display: flex;
+    justify-content: space-between;
+    @include font ($font-primary, 500, 18px, 21px, #F9EFCF);
+    text-transform: uppercase;
+    align-items: flex-start;
 
+    &__item {
+        max-width: 270px;
+        width: 100%;
+        padding: 22px 0;
+        border-top: 3px solid $color-white;
+        text-align: left;
+        position: relative;
 
+        &::before {
+            position: absolute;
+            width: 70px;
+            content: '';
+            left: 0;
+            top: -3px;
+            border-top: 3px solid #F38281;
+        }
+
+        & span {
+            font-weight: 700;
+            font-size: 36px;
+            line-height: 42px;
+        }
+    }
+}
 
 .about {
 
-  & .title {
-    margin-bottom: 80px;
-
-    &::before { 
-      content: 'What we do';
-    }
-
-  }
-
-  & .text {
-    margin-bottom: 80px;
-  }
-
-  &__wrapper-items {
-    display: flex;
-    gap: 30px;
-    justify-content: space-between;
-    margin-bottom: 72px;
-
-  }
-
-  &__item {
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    &__link {
-        position: relative;
-        display: flex;
-        flex: 1;
-        width: 100%;
-        height: 100%;
-
-
-        & img {
-            display: block;
-        }
-
-        &:hover .about__item__overlay {
-            background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
-            opacity: 0.9;
-        }
-
-        &:active .about__item__overlay {
-            background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
-            opacity: 0.9;
-        }
-    }
-
-    &__image {
-        display: block;
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
-    }
-
-    &__overlay {
-        position: absolute;
-        top: -16px;
-        left: -16px;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: opacity 0.2s ease-in-out;
-        row-gap: 30px;
-    }
-
     &__title {
-        @include font($primary-font, 500, 24px, 28px, #fff);
-        text-transform: uppercase;
-    }
-  }
+        margin-bottom: 81px;
 
+        &::before { 
+            content: 'What we do';
+        }
+    }
+
+    &__text {
+        margin-bottom: 96px;
+    }
+
+    &__wrapper-items {
+        display: flex;
+        gap: 30px;
+        justify-content: space-between;
+        margin-bottom: 73px;
+    }
+
+    &__item {
+        display: block;
+        width: 100%;
+        height: 100%;
+
+        &__link {
+            position: relative;
+            display: flex;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+
+            & img {
+                display: block;
+            }
+
+            &:hover .about__item__overlay {
+                background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+                opacity: 0.9;
+            }
+
+            &:active .about__item__overlay {
+                background: linear-gradient(360deg, rgba(237, 215, 137, 0.9) 0%, rgba(233, 130, 131, 0.9) 100%);
+                opacity: 0.9;
+            }
+        }
+
+        &__image {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        &__overlay {
+            position: absolute;
+            top: -16px; /* transform 3d вместо top, left и т.д. лучше для анимаций?
+            left: -16px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+            row-gap: 30px;
+        }
+
+        &__title {
+            @include font($font-primary, 500, 24px, 28px, $color-white);
+            text-transform: uppercase;
+        }
+    }
 }
 
 .stats {
-    background-color: $bg-green;
+    background-color: $color-mint;
     padding-top: 34px;
-    margin-bottom: 120px;
+    margin-bottom: 180px;
 
     & .container{
         display: grid;
         grid-template-columns: repeat(5, 1fr);
         column-rule: solid 1px;
-        column-rule-color: #FFFFFF;
+        column-rule-color: $color-white;
     }
 
     &__item{
-        border-right: 1px solid #FFFFFF;
-        padding-top: 50px;
+        border-right: 1px solid $color-white;
+        padding-top: 65px;
 
         &:nth-of-type(1){
-            border-left: 1px solid #FFFFFF;
+            border-left: 1px solid $color-white;
         }
     }
 
     &__title{
         //Отступ нужно считать. Можно через padding сделать
-        @include font($primary-font, 700, 64px, 75px, #fff);
-        margin-bottom: 30px;
+        @include font($font-primary, 700, 64px, 75px, $color-white);
+        margin-bottom: 20px;
     }
 
     &__text {
         //Отступ нужно считать. Можно через padding сделать
-        @include font($primary-font, 500, 24px, 28px, #fff);
-        margin-bottom: 30px;
+        @include font($font-primary, 500, 24px, 28px, $color-white);
+        margin-bottom: 27px;
     }
 }
 
-.services {
+.service {
 
-    margin-bottom: 150px;
+    margin-bottom: 110px;
 
-    & .title {
-        margin-bottom: 80px;
+    &__title {
+        margin-bottom: 125px;
 
         &::before { 
             content: 'We work with';
@@ -429,9 +428,11 @@ button {
     }
 
     &__wrapper-items {
-        display: grid;
-        grid-template-columns: repeat(3, 3fr);
-        row-gap: 140px;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 30px;
+        row-gap: 161px;
+
     }
 
     &__item {
@@ -449,13 +450,11 @@ button {
         &__content {
             max-width: 270px;
             width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
             text-align: left;
+            padding-top: 16px;
 
             & .subtitle {
-                padding-top: 15px;
+                margin-bottom: 32px;
             }
         }
     }
@@ -468,24 +467,24 @@ button {
     background-position: center;
     background-size: cover;
     position: relative;
-    padding: 201px 0 57px;
-    margin-bottom: 122px;
+    padding: 140px 0 53px;
+    margin-bottom: 143px;
     z-index: -2;
 
         &::after {
-        display: block;
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        content: '';
-        background-color: rgba(255, 255, 255, .8);
-        left: 0;
-        top: 0;
-        z-index: -1;
+            display: block;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            content: '';
+            background-color: rgba(255, 255, 255, .8);
+            left: 0;
+            top: 0;
+            z-index: -1;
     }
 
-    & .title {
-        margin-bottom: 80px;
+    &__title {
+        margin-bottom: 103px;
 
         &::before { 
             content: 'For all  devices';
@@ -512,7 +511,7 @@ button {
 .work {
     margin-bottom: 114px;
 
-    & .title {
+    &__title {
         margin-bottom: 80px;
 
         &::before { 
@@ -521,7 +520,7 @@ button {
     }
 
     &__text {
-        margin-bottom: 50px;
+        margin-bottom: 80px;
     }
 
     &__content {
@@ -619,7 +618,7 @@ button {
             width: 170px;
             justify-content: center;
             align-items: center;
-            border: 2px solid $bg-green;
+            border: 2px solid $color-mint;
         }
 
         &__content-wrapper {
@@ -629,7 +628,7 @@ button {
         }
 
         &__text {
-            @include font($primary-font, 500, 24px, 28px, #A9AFB1);
+            @include font($font-primary, 500, 24px, 28px, #A9AFB1);
             font-style: italic;
             margin-bottom: 28px;
             position: relative;
@@ -647,7 +646,7 @@ button {
         }
 
         &__title {
-            @include font($before-title-font, 400, 30px, 44px, #000);
+            @include font($font-suptitle, 400, 30px, 44px, #000);
             margin-left: 150px;
             text-transform: capitalize;
         }
@@ -758,7 +757,7 @@ button {
             }
 
             &:hover path {
-                fill: #fff;
+                fill: $color-white;
                 transition:  background-color 0.2s ease-in-out;
             }
         }
@@ -865,13 +864,13 @@ button {
 
         &__title,
         &__text {
-            color: #fff;        
+            color: $color-white;        
         }
     }
 }
 
 .reviews2 {
-    background-color: #fff;
+    background-color: $color-white;
     margin-bottom: 100px;
     padding: 42px 0;
 
@@ -900,7 +899,7 @@ button {
         }
 
         &__text {
-            @include font($primary-font, 500, 24px, 28px, #A9AFB1);
+            @include font($font-primary, 500, 24px, 28px, #A9AFB1);
             font-style: italic;
             margin-bottom: 28px;
             position: relative;
@@ -918,7 +917,7 @@ button {
         }
 
         &__title {
-            @include font($before-title-font, 400, 30px, 44px, #000);
+            @include font($font-suptitle, 400, 30px, 44px, #000);
             margin-left: 150px;
             text-transform: capitalize;
         }
@@ -1032,14 +1031,14 @@ button {
             position: absolute;
             left: -14px;
             bottom: 25px;
-            background-color: $bg-green;
+            background-color: $color-mint;
             height: 80px;
             width: 80px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            @include font($primary-font, 700, 36px, 30px, #fff);
+            @include font($font-primary, 700, 36px, 30px, $color-white);
             gap: 8px;
 
             & span {
@@ -1069,7 +1068,7 @@ button {
             display: flex;
             align-items: center;
             gap: 20px;
-            @include font($primary-font, 400, 13px, 15px, #2D3033);
+            @include font($font-primary, 400, 13px, 15px, #2D3033);
 
         }
 
@@ -1081,6 +1080,44 @@ button {
             justify-content: center;
         }
 
+    }
+}
+
+.map {
+    background-image: url("../images/map_background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    position: relative;
+    text-align: center;
+    padding: 75px 0;
+    z-index: -2;
+
+
+    &::after {
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        content: '';
+        background-color: rgba(255, 255, 255, .9);
+        left: 0;
+        top: 0;
+        z-index: -1;
+    }
+
+    &__icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        margin-bottom: 30px;
+    }
+
+    &__title {
+        color: #F38281;
     }
 }
 
@@ -1120,7 +1157,7 @@ button {
         margin-bottom: 46px;
 
         &__counter {
-            @include font($primary-font, 400, 18px, 30px, #2D3033);
+            @include font($font-primary, 400, 18px, 30px, #2D3033);
             font-style: italic;
             text-transform: uppercase;
             margin-bottom: 40px;
@@ -1146,7 +1183,7 @@ button {
 
         &__text {
             display: inline;
-            @include font($primary-font, 400, 13px, 15px, #C6CBCD);
+            @include font($font-primary, 400, 13px, 15px, #C6CBCD);
             text-transform: capitalize;
             font-style: italic;
         }
@@ -1174,7 +1211,7 @@ button {
         
 
         & input {
-            @include font($primary-font, 400, 18px, 21px, #C6CBCD);
+            @include font($font-primary, 400, 18px, 21px, #C6CBCD);
             text-transform: capitalize;
             text-align: center;
             border: 1px solid #C6CBCD;
@@ -1185,9 +1222,9 @@ button {
         }
 
         &__button {
-            @include font($primary-font, 700, 18px, 21px, #fff);
+            @include font($font-primary, 700, 18px, 21px, $color-white);
             text-transform: uppercase;
-            background-color: $bg-green;
+            background-color: $color-mint;
             border: none;
             padding: 10px;
             width: 100%;
@@ -1208,18 +1245,18 @@ button {
     }
 
     &__blogpost__text {
-        @include font($primary-font, 700, 18px, 21px, #2D3033);
+        @include font($font-primary, 700, 18px, 21px, #2D3033);
         text-align: left;
         margin-bottom: 20px;
 
     }
 
     &__date {
-        @include font($primary-font, 400, 13px, 15px, #2D3033);
+        @include font($font-primary, 400, 13px, 15px, #2D3033);
     }
 
     &__instagram__link {
-        @include font($primary-font, 400, 13px, 15px, #2D3033);
+        @include font($font-primary, 400, 13px, 15px, #2D3033);
         text-transform: uppercase;
         text-decoration: underline;
     }
@@ -1228,7 +1265,7 @@ button {
         text-align: center;
         margin: 0 auto;
         padding: 20px 0;
-        @include font($primary-font, 700, 13px, 15px, #2D3033);
+        @include font($font-primary, 700, 13px, 15px, #2D3033);
         text-transform: uppercase;
         border-top: 1px solid #C6CBCD;
         max-width: 1170px;
