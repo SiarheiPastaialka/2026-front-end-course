@@ -361,7 +361,7 @@ button {
 
         &__overlay {
             position: absolute;
-            top: -16px; /* transform 3d вместо top, left и т.д. лучше для анимаций?
+            top: -16px; /* transform 3d вместо top, left и т.д. лучше для анимаций (на канале BrainsCloud услыщал)*/
             left: -16px;
             width: 100%;
             height: 100%;
@@ -526,12 +526,15 @@ button {
     &__content {
         display: flex;
         gap: 30px;
+        max-height: 483px;
+        height: 100%;
     }
 
     &__wrapper-items {
         display: flex;
         flex-direction: column;
-        gap: 22px;
+        justify-content: space-between;
+        width: 100%;
     }
 
     &__item {
@@ -540,9 +543,30 @@ button {
 
         &__top {
             display: flex;
-            gap: 40px;
+            gap: 56px;
             align-items: center;
-            padding: 25px 0;
+            padding: 24px 0;
+            position: relative;
+
+            &-expanded {
+            
+                &::after {
+                    content: url("../images/expander-collapse.svg");
+                    position: absolute;
+                    right: 18px;
+                    top: 33px;
+                }
+            }
+
+            &-collapsed {
+            
+                &::after {
+                    content: url("../images/expander-expand.svg");
+                    position: absolute;
+                    right: 18px;
+                    top: 32px;
+                }
+            }
         }
 
         &__wrapper-image {
@@ -551,25 +575,58 @@ button {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-left: 18px;
+            padding-left: 20px;
         }
 
         &__subtitle {
-            position: relative;
-            display: inline;
+            /*"Этот вариант позаимствовал из видео."
+            &::after {
+                content: url("../images/expander-collapse.svg");
+                position: absolute;
+            }
+
+
+            /*Не помню зачем тут before и after.
 
             &::before,
             ::after {
-                content: url("../images/expander-expand.svg");
+                content: url("../images/expander-collapse.svg");
                 display: inline-block;
                 position: absolute;
-                right: -40px
+                right: -40px;
             }
 
             &.active::after {
                 transform: rotate(90deg);
             }
+            */
         }
+
+        &__bottom {
+            border-top: 1px solid #C6CBCD;
+            padding: 18px 0 22px 21px;
+            position: relative;
+
+            ::before {
+                position: absolute;
+                content: '';
+                height: 60px;
+                border-left: 7px solid $color-mint;
+                top: 17px;
+                right: 24px;
+            }
+
+            ::after {
+                position: absolute;
+                content: '';
+                height: 68px;
+                border-left: 7px solid #F5F5F5;
+                top: 77px;
+                right: 24px;
+            }
+        }
+
+        /* Это стили из видео.
 
         &__subtitle.active + .work__item__text {
             height: auto;
@@ -588,37 +645,50 @@ button {
             }
         }
 
+        */
+
         &__text {
             text-align: left;
+            /* Это стиль вроде из видео.
             margin-bottom: 0;
-            padding: 25px 0 25px 22px;
+            */
+            color: #2D3033;
+            max-width: 463px;
+
         }
     }
 
 }
 
 
+
+
 .reviews {
     background-color: $background-color-grey;
-    margin-bottom: 100px;
-    padding: 42px 0;
+    margin-bottom: 182px;
+    padding: 42px;
 
     & .slider {
-        justify-content: center;
         position: relative;
 
         &__slide {
             display: flex;
             gap: 30px;
+            justify-content: center;
         }
 
         &__photo-wrapper {
             display: flex;
             height: 170px;
             width: 170px;
-            justify-content: center;
-            align-items: center;
             border: 2px solid $color-mint;
+            position: relative;
+        }
+
+        &__photo {
+            position: absolute;
+            left: 49px;
+            top: 46px;
         }
 
         &__content-wrapper {
@@ -630,9 +700,10 @@ button {
         &__text {
             @include font($font-primary, 500, 24px, 28px, #A9AFB1);
             font-style: italic;
-            margin-bottom: 28px;
+            margin-bottom: 32px;
             position: relative;
             text-transform: none;
+            padding-top: 6px;
 
             &::after {
                 content: '';
@@ -640,16 +711,23 @@ button {
                 position: absolute;
                 display: block;
                 left: 0;
-                bottom: -50px;
+                bottom: -54px;
                 width: 70px;
             }
         }
 
         &__title {
             @include font($font-suptitle, 400, 30px, 44px, #000);
-            margin-left: 150px;
+            margin-left: 127px;
             text-transform: capitalize;
         }
+
+
+        &__indicators-wrapper {
+            /* Потому что мешает в этом вариаенте верстки. */
+            display: none;
+        }
+
 
         &__button-left,
         &__button-right {
@@ -661,24 +739,24 @@ button {
             height: 42px;
             width: 42px;
             position: absolute;
-            top: 75px;
+            top: 77px;
         }
 
         &__button-left {
-            left: 0;
+            left: 13px;
         }
 
         &__button-right {
-            right: 0;
+            right: 11px;
         }
     }
 }
 
 .team {
-    margin-bottom: 114px;
+    margin-bottom: 97px;
 
-    & .title {
-        margin-bottom: 80px;
+    &__title {
+        margin-bottom: 83px;
 
         &::before { 
             content: 'Who we are';
@@ -686,7 +764,7 @@ button {
     }
 
     &__text {
-        margin-bottom: 75px;
+        margin-bottom: 96px;
     }
 
     &__wrapper-items {
@@ -763,7 +841,7 @@ button {
         }
 
         &__name {
-            margin-bottom: 26px;
+            margin-bottom: 28px;
         }
 
         &__position {
@@ -775,11 +853,10 @@ button {
 
 .partners {
     padding: 42px 0;
-    margin-bottom: 95px;
+    margin-bottom: 176px;
     background-color: $background-color-grey;
 
     &__wrapper-items {
-        padding: 0 47px;
         display: flex;
         justify-content: space-between;
     }
@@ -807,7 +884,7 @@ button {
     }
 
     &__text {
-        margin-bottom: 75px;
+        margin-bottom: 82px;
     }
 
     &__wrapper-items {
