@@ -23,3 +23,64 @@ button {
   border: 0;
   cursor: pointer;
 }
+body {
+  font-family: "Onest", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.container {
+  max-width: 1840px;
+  padding: 0 10px;
+  margin: 0 auto;
+}
+
+.header {
+  color: #fff;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: 50px;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  margin-left: 160px;
+  margin-right: auto;
+}
+
+.menu__list {
+  display: flex;
+  gap: 40px;
+}
+
+.menu__lang {
+  margin-right: 105px;
+  display: flex;
+  gap: 5px;
+}
+
+.header__btn {
+  display: flex;
+  flex-direction: column;
+  width: 48px;
+  gap: 8px;
+}
+
+.header__btn span {
+  background-color: #fff;
+  height: 2px;
+}
+
+.top {
+  background-image: url("../images/bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  height: 100vh;
+}
