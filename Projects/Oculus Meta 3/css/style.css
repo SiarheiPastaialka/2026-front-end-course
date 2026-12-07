@@ -77,6 +77,10 @@ body {
   gap: 5px;
 }
 
+.menu__lang-link--active {
+  color: #0082FB;
+}
+
 .header__btn {
   display: flex;
   flex-direction: column;
@@ -215,8 +219,77 @@ body {
   height: 320px;
   background-color: rgba(5, 12, 60, .5);
   border-radius: 20px;
+  position: relative;
 }
 
 #canvas {
   background-color: transparent;
+}
+
+.top__box-item {
+  position: absolute;
+  left: 38px;
+  top: 70px;
+}
+
+.top__plus {
+  position: absolute;
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  border-radius: 40px;
+  transition: width .5s;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.3),
+    inset -2px -2px 2px 1px rgba(255, 255, 255, 0.3), 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.2);
+  ;
+}
+
+.top__plus:hover {
+  width: 180px;
+  transition: width .5s;
+}
+
+.top__plus-text {
+  opacity: 0;
+  transition: opacity 1s;
+  position: absolute;
+  left: 50px;
+  top: 14px;
+}
+
+.top__plus:hover .top__plus-text {
+  opacity: 1;
+}
+
+.top__plus-decor {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  top: 5px;
+  left: 5px;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #081346;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.top__plus--one {
+  top: 49px;
+  left: 71px;
+}
+
+.top__plus--two {
+  bottom: 70px;
+  left: 60px;
+}
+
+.top__plus-text {
+  white-space: nowrap;
+  font-size: 13px;
 }
